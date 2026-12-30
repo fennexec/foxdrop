@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- FoxDropTile only uses the Intent overload below Android 14 (SDK_INT check), where it is the only one. -->
+    <issue id="StartActivityAndCollapseDeprecated" severity="ignore" />
+</lint>

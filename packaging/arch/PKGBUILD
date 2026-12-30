@@ -1,0 +1,43 @@
+# FoxDrop for Arch Linux (and derivatives), with KDE Plasma integration.
+# Built by scripts/build-release.sh, which puts the source tarball next to this file.
+pkgname=foxdrop
+pkgver=1.0
+pkgrel=1
+pkgdesc="Offline, end-to-end encrypted AirDrop-style file transfer between Linux and Android"
+arch=('any')
+url="https://github.com/fennexec/foxdrop"
+license=('Unlicense')
+depends=('python' 'openssl' 'iw' 'systemd')
+optdepends=(
+  'networkmanager: Wi-Fi Direct (foxdrop-setup-wifi-direct switches it to the wpa_supplicant backend)'
+  'libnotify: Accept/Decline pop-ups and progress notifications'
+  'qrencode: show the pairing QR code'
+  'kdialog: KDE file/device pickers'
+  'zenity: file/device pickers outside KDE'
+  'python-gobject: Bluetooth doorbell (phone -> PC without a shared network)'
+  'bluez: Bluetooth doorbell'
+  'konsole: pairing window on KDE'
+)
+install=foxdrop.install
+source=("foxdrop-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "foxdrop-$pkgver"
+  local p=packaging/linux
+  install -Dm755 linux/foxdrop              "$pkgdir/usr/bin/foxdrop"
+  install -Dm755 linux/foxdrop-setup-wifi-direct "$pkgdir/usr/bin/foxdrop-setup-wifi-direct"
+  install -Dm755 $p/foxdrop-switch          "$pkgdir/usr/bin/foxdrop-switch"
+  install -Dm755 $p/foxdrop-pair-window     "$pkgdir/usr/bin/foxdrop-pair-window"
+  install -Dm644 $p/foxdrop.service         "$pkgdir/usr/lib/systemd/user/foxdrop.service"
+  install -Dm644 $p/dev.foxdrop.FoxDrop.desktop "$pkgdir/usr/share/applications/dev.foxdrop.FoxDrop.desktop"
+  install -Dm644 $p/foxdrop-send.servicemenu.desktop "$pkgdir/usr/share/kio/servicemenus/foxdrop-send.desktop"
+  install -Dm644 $p/dev.foxdrop.FoxDrop.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.foxdrop.FoxDrop.svg"
+  install -Dm644 $p/foxdrop-symbolic.svg    "$pkgdir/usr/share/icons/hicolor/scalable/apps/foxdrop-symbolic.svg"
+  install -Dm644 $p/plasmoid/dev.foxdrop.applet/metadata.json \
+                 "$pkgdir/usr/share/plasma/plasmoids/dev.foxdrop.applet/metadata.json"
+  install -Dm644 $p/plasmoid/dev.foxdrop.applet/contents/ui/main.qml \
+                 "$pkgdir/usr/share/plasma/plasmoids/dev.foxdrop.applet/contents/ui/main.qml"
+  install -Dm644 README.md PROTOCOL.md $p/foxdrop-wpa_supplicant.conf.example -t "$pkgdir/usr/share/doc/foxdrop/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/foxdrop/"
+}

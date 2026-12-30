@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# FoxDrop: prepare this computer for Wi-Fi Direct (phone <-> computer without a shared network).
+#
+# Wi-Fi Direct needs NetworkManager on its wpa_supplicant Wi-Fi backend; iwd can't do it. This script checks,
+# explains what it would change, asks, and only then uses sudo. Nothing changes without your "y".
+#
+# Usage: foxdrop-setup-wifi-direct           check and (after asking) set up
+#        foxdrop-setup-wifi-direct --undo    put the previous setup back (after asking)
+#        foxdrop-setup-wifi-direct --check [-q]
+#             exit 0 = ready, 1 = can be set up by this script, 2 = not possible here (no NetworkManager)
+set -euo pipefail
+
+CONF="${FOXDROP_NM_CONF:-/etc/NetworkManager/conf.d/zz-foxdrop-wifi-backend.conf}"  # "zz-": read last, so it wins over other files
+mode=setup; quiet=0
+for a in "$@"; do
+  case "$a" in
+    --check) mode=check ;;
+    --undo) mode=undo ;;
+    -q|--quiet) quiet=1 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    *) echo "unknown option: $a" >&2; exit 64 ;;
+  esac
+done
+
+say() { [ "$quiet" = 1 ] || printf '%s\n' "$*"; }
+bold() { [ "$quiet" = 1 ] || printf '\033[1m%s\033[0m\n' "$*"; }
+ask() {   # ask "question" -> 0 for yes; never yes without a terminal
+  [ -t 0 ] || return 1
+  local r; read -r -p "$1 [y/N] " r || return 1
+  [[ "$r" =~ ^[YyJj] ]]
+}
+have() { command -v "$1" >/dev/null 2>&1; }
+
+nm_active() { systemctl is-active --quiet NetworkManager.service; }
+# The backend NetworkManager will use after its next start (Arch's default is wpa_supplicant when nothing is set).
+backend() {
+  local b
+  b="$(NetworkManager --print-config 2>/dev/null | sed -n 's/^[[:space:]]*wifi\.backend[[:space:]]*=[[:space:]]*//p' | tail -1)"
+  echo "${b:-wpa_supplicant}"
+}
+iwd_enabled() { systemctl is-enabled --quiet iwd.service 2>/dev/null; }
+
+state() {   # 0 ready, 1 fixable, 2 impossible
+  if ! nm_active; then return 2; fi
+  if [ "$(backend)" != wpa_supplicant ] || iwd_enabled; then return 1; fi
+  return 0
+}
+
+reboot_offer() {
+  bold "A reboot is needed for this to take effect."
+  say "(Don't restart NetworkManager or iwd by hand instead: switching the Wi-Fi backend while it runs can leave"
+  say " the Wi-Fi chip stuck until the next reboot.)"
+  if ask "Reboot now?"; then systemctl reboot; else say "OK, it takes effect at your next reboot."; fi
+}
+
+# ---------------------------------------------------------------- check
+if [ "$mode" = check ]; then
+  set +e; state; s=$?; set -e
+  case $s in
+    0) say "Wi-Fi Direct: ready (NetworkManager with the wpa_supplicant backend)." ;;
+    1) say "Wi-Fi Direct: not set up yet (NetworkManager uses $(backend)$(iwd_enabled && echo ', iwd.service enabled')). Run: foxdrop-setup-wifi-direct" ;;
+    2) say "Wi-Fi Direct: not available (NetworkManager is not running on this computer)." ;;
+  esac
+  exit $s
+fi
+
+# ---------------------------------------------------------------- undo
+if [ "$mode" = undo ]; then
+  if [ ! -f "$CONF" ]; then say "Nothing to undo: $CONF doesn't exist."; exit 0; fi
+  re_iwd=0; grep -q '^# foxdrop: iwd.service was enabled' "$CONF" && re_iwd=1
+  bold "This will:"
+  say "  - delete $CONF"
+  [ "$re_iwd" = 1 ] && say "  - enable iwd.service again (it was enabled before FoxDrop's setup)"
+  say "Your Wi-Fi changes after a reboot; FoxDrop then works over shared networks only."
+  ask "Undo the Wi-Fi Direct setup? (asks for your sudo password)" || { say "Nothing changed."; exit 1; }
+  sudo rm -f "$CONF"
+  [ "$re_iwd" = 1 ] && sudo systemctl enable iwd.service
+  say "Done."
+  reboot_offer
+  exit 0
+fi
+
+# ---------------------------------------------------------------- setup
+set +e; state; s=$?; set -e
+if [ $s = 0 ]; then say "Wi-Fi Direct is already set up on this computer. Nothing to do."; exit 0; fi
+if [ $s = 2 ]; then
+  say "NetworkManager isn't running here, and FoxDrop's Wi-Fi Direct needs it (with the wpa_supplicant backend)."
+  say "Switching a computer to NetworkManager replaces its whole network setup, so FoxDrop doesn't do that for you."
+  say "Without it FoxDrop still works over shared networks (Wi-Fi, cable, hotspot)."
+  exit 2
+fi
+if ! have wpa_supplicant; then
+  say "wpa_supplicant isn't installed. Install it first:  sudo pacman -S wpa_supplicant"
+  exit 1
+fi
+
+cur="$(backend)"; dis_iwd=0; iwd_enabled && dis_iwd=1
+bold "FoxDrop: Wi-Fi Direct setup"
+say "Wi-Fi Direct lets your phone and this computer connect directly, with no shared network, while both stay on"
+say "their normal Wi-Fi. It needs NetworkManager's wpa_supplicant backend; this computer currently uses: $cur."
+say ""
+bold "This will:"
+say "  - create $CONF  (sets wifi.backend=wpa_supplicant)"
+[ "$dis_iwd" = 1 ] && say "  - disable iwd.service (iwd and wpa_supplicant must never run on the Wi-Fi chip together)"
+say "  - then needs a reboot. Nothing changes on your running Wi-Fi before that."
+say ""
+bold "Please note:"
+say "  - Your saved Wi-Fi networks stay: NetworkManager keeps them itself."
+say "  - Networks that only iwd knows about (set up with iwctl, not NetworkManager) must be added again."
+say "  - If Wi-Fi doesn't come back after the reboot, plug in a cable or use the phone's USB tethering and run:"
+say "      foxdrop-setup-wifi-direct --undo     (or: sudo rm $CONF$([ "$dis_iwd" = 1 ] && echo ' && sudo systemctl enable iwd'), then reboot)"
+say ""
+ask "Set up Wi-Fi Direct now? (asks for your sudo password)" || { say "Nothing changed. You can run foxdrop-setup-wifi-direct any time."; exit 1; }
+
+sudo -v
+{
+  echo "# Written by FoxDrop (foxdrop-setup-wifi-direct): Wi-Fi Direct needs NetworkManager's wpa_supplicant backend."
+  echo "# Undo: foxdrop-setup-wifi-direct --undo   (or delete this file and reboot)"
+  echo "# foxdrop: previous backend was $cur"
+  [ "$dis_iwd" = 1 ] && echo "# foxdrop: iwd.service was enabled"
+  echo "[device]"
+  echo "wifi.backend=wpa_supplicant"
+} | sudo tee "$CONF" >/dev/null
+sudo chmod 644 "$CONF"
+[ "$dis_iwd" = 1 ] && sudo systemctl disable iwd.service   # disable only: stopping it now would drop Wi-Fi
+
+if [ "$(backend)" != wpa_supplicant ]; then
+  say "Warning: NetworkManager still reports backend '$(backend)'. Another configuration file overrides FoxDrop's;"
+  say "check: NetworkManager --print-config"
+  exit 1
+fi
+say ""
+say "Done: NetworkManager will use wpa_supplicant from the next boot."
+say "Firewall reminder: allow 47813 over Wi-Fi Direct links, e.g."
+say "  sudo ufw allow from 192.168.49.0/24 to any port 47813             # phones"
+say "  sudo ufw allow from 169.254.0.0/16 to any port 47813 proto tcp    # other computers"
+reboot_offer

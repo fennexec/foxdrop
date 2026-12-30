@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FoxDrop
+GenericName=Send files to your phone
+Comment=Offline, encrypted AirDrop-style file transfer with your phone and computers
+Icon=dev.foxdrop.FoxDrop
+Exec=FoxDrop
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=airdrop;share;phone;android;transfer;send;

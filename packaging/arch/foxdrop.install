@@ -1,0 +1,18 @@
+post_install() {
+  cat <<'MSG'
+==> FoxDrop installed. Each user who wants it:
+      systemctl --user enable --now foxdrop      # receive in the background (or use the FoxDrop widget switch)
+      foxdrop pair                                # or "Pair a phone…" in the menu / widget
+    KDE Plasma: right-click files in Dolphin -> "Send with FoxDrop"; add the "FoxDrop" widget to the panel,
+    or enable it under System Tray Settings -> Entries.
+    Firewall: allow TCP+UDP 47813 on your local network (and from 192.168.49.0/24 for Wi-Fi Direct);
+    pairing needs TCP 47814 for 2 minutes.
+    Wi-Fi Direct (no shared network needed): run  foxdrop-setup-wifi-direct  (explains and asks first;
+    foxdrop pair also offers it once).
+    Details: /usr/share/doc/foxdrop/README.md
+MSG
+}
+post_upgrade() { :; }
+pre_remove() {
+  echo "==> Run 'systemctl --user disable --now foxdrop' as each user who enabled FoxDrop."
+}

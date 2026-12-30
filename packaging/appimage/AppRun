@@ -1,0 +1,7 @@
+#!/bin/sh
+# No arguments: the FoxDrop window. With a command (pair, send, listen, devices, ...): the command line version.
+here="$(dirname "$(readlink -f "$0")")"
+case "${1:-}" in
+  pair|listen|send|link|devices|status|unpair|config|--version|-h|--help) exec "$here/usr/lib/foxdrop/foxdrop-cli" "$@" ;;
+esac
+exec "$here/usr/lib/foxdrop/FoxDrop" "$@"

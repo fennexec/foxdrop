@@ -1,0 +1,13 @@
+[Unit]
+Description=FoxDrop receiver (offline encrypted file transfer)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/foxdrop listen
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

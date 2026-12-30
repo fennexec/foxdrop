@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/octet-stream;inode/directory;
+Actions=foxdropSend;
+X-KDE-Priority=TopLevel
+X-KDE-StartupNotify=false
+
+[Desktop Action foxdropSend]
+Name=Send with FoxDrop
+Icon=dev.foxdrop.FoxDrop
+Exec=foxdrop send --notify ask %F

@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=FoxDrop
+GenericName=Send files to your phone
+Comment=Offline, encrypted AirDrop-style file transfer with your Android phone
+Icon=dev.foxdrop.FoxDrop
+Exec=foxdrop send --pick --notify ask
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=airdrop;share;phone;android;transfer;send;
+StartupNotify=false
+Actions=pair;receive;on;off;
+
+[Desktop Action pair]
+Name=Pair a phone…
+Icon=dev.foxdrop.FoxDrop
+Exec=foxdrop-pair-window
+
+[Desktop Action receive]
+Name=Receive from phone (Wi-Fi Direct, 2 min)
+Exec=foxdrop link --notify ask
+
+[Desktop Action on]
+Name=Turn FoxDrop on
+Exec=foxdrop-switch on
+
+[Desktop Action off]
+Name=Turn FoxDrop off
+Exec=foxdrop-switch off

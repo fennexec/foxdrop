@@ -1,0 +1,11 @@
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <!-- FoxDrop: the user named below may start/stop a social-channel Wi-Fi Direct search on wpa_supplicant, nothing else.
+       Remove this file (and reload dbus) to undo. -->
+  <policy user="YOUR_USER_NAME">
+    <allow send_destination="fi.w1.wpa_supplicant1" send_interface="fi.w1.wpa_supplicant1" send_member="GetInterface"/>
+    <allow send_destination="fi.w1.wpa_supplicant1" send_interface="fi.w1.wpa_supplicant1.Interface.P2PDevice" send_member="Find"/>
+    <allow send_destination="fi.w1.wpa_supplicant1" send_interface="fi.w1.wpa_supplicant1.Interface.P2PDevice" send_member="StopFind"/>
+  </policy>
+</busconfig>

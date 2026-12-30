@@ -1,0 +1,7 @@
+# Windows build environment: real Windows Python under Wine. Nothing is installed on the host.
+FROM docker.io/library/archlinux:latest
+RUN pacman -Syu --noconfirm --needed wine xorg-server-xvfb xorg-xauth unzip curl python python-cryptography iproute2 xdotool imagemagick ttf-dejavu && pacman -Scc --noconfirm
+ENV WINEDEBUG=-all WINEPREFIX=/wine WINEDLLOVERRIDES=mscoree,mshtml=
+RUN curl -fsSL -o /tmp/py.zip https://www.nuget.org/api/v2/package/python/3.12.10 && mkdir /tmp/py && unzip -q /tmp/py.zip -d /tmp/py && mv /tmp/py/tools /winpy && rm -rf /tmp/py*
+RUN xvfb-run -a sh -c 'wineboot -i; wineserver -w'
+RUN xvfb-run -a sh -c 'wine /winpy/python.exe -m pip install --no-warn-script-location "PySide6-Essentials==6.8.3" "cryptography==51.0.1" "segno==1.6.6" "pyinstaller==6.22.3"; wineserver -w'

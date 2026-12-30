@@ -1,0 +1,13 @@
+#!/bin/sh
+# Opens `foxdrop pair` in a terminal window (the QR code and the confirmation code need one).
+cmd='foxdrop pair; printf "\nPress Enter to close. "; read -r _'
+for t in konsole kgx gnome-terminal xfce4-terminal foot kitty alacritty xterm; do
+  command -v "$t" >/dev/null || continue
+  case "$t" in
+    konsole) exec konsole --hide-menubar -p tabtitle=FoxDrop -e sh -c "$cmd" ;;
+    gnome-terminal|kgx) exec "$t" -- sh -c "$cmd" ;;
+    *) exec "$t" -e sh -c "$cmd" ;;
+  esac
+done
+command -v notify-send >/dev/null && notify-send -a FoxDrop "No terminal found" "Run 'foxdrop pair' in a terminal."
+exit 1

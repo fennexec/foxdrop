@@ -1,0 +1,10 @@
+#!/bin/sh
+# FoxDrop master switch for desktop menus/widgets: on = receiver running (and at login), off = nothing FoxDrop runs.
+case "$1" in
+  on)  foxdrop config --enabled on >/dev/null && systemctl --user enable --now foxdrop.service ;;
+  off) foxdrop config --enabled off >/dev/null; systemctl --user disable --now foxdrop.service ;;
+  *)   echo "usage: foxdrop-switch on|off" >&2; exit 2 ;;
+esac
+r=$?
+command -v notify-send >/dev/null && notify-send -a FoxDrop -i dev.foxdrop.FoxDrop -t 3000 "FoxDrop is $1"
+exit $r
