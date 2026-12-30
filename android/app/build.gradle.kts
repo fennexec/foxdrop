@@ -14,6 +14,11 @@ val signing = Properties().apply {
     System.getenv("FOXDROP_KEYSTORE_PASSWORD")?.let { setProperty("storePassword", it); setProperty("keyPassword", it) }
 }
 
+val foxdropLicense = tasks.register<Sync>("foxdropLicense") {
+    from(rootProject.file("../LICENSE"))
+    into(layout.buildDirectory.dir("foxdropLicense"))
+}
+
 android {
     namespace = "dev.foxdrop"
     compileSdk = 35
@@ -22,8 +27,8 @@ android {
         applicationId = "dev.foxdrop"
         minSdk = 29          // Android 10+: MediaStore.Downloads + TLS 1.3
         targetSdk = 35
-        versionCode = 10
-        versionName = "1.0"
+        versionCode = 11
+        versionName = "1.1"
     }
     signingConfigs {
         if (signing.getProperty("storeFile") != null) create("release") {
@@ -42,6 +47,7 @@ android {
     }
     // the licences of the libraries inside the APK travel with it
     sourceSets["main"].assets.srcDir(rootProject.file("../licenses"))
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("foxdropLicense").get().asFile)
     // no Google-encrypted dependency report inside the APK (only meaningful for the Play Store)
     dependenciesInfo { includeInApk = false; includeInBundle = false }
     compileOptions {
@@ -55,3 +61,5 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")   // QR scanner (works offline, no Play Services)
 }
+
+tasks.named("preBuild") { dependsOn(foxdropLicense) }

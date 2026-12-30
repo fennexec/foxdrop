@@ -6,8 +6,8 @@
         "Icon": "foxdrop-symbolic",
         "Category": "System Services",
         "Authors": [ { "Name": "FoxDrop" } ],
-        "Version": "1.0",
-        "License": "Unlicense",
+        "Version": "1.1",
+        "License": "LicenseRef-FoxDrop",
         "Website": "https://github.com/fennexec/foxdrop"
     },
     "KPackageStructure": "Plasma/Applet",

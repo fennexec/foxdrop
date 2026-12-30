@@ -11,10 +11,10 @@ Everything is on the [**release page**](https://github.com/fennexec/foxdrop/rele
 
 | Your device | File |
 |---|---|
-| Android 10 or newer | `FoxDrop-1.0.apk` |
-| Windows 10 / 11 (64-bit) | `FoxDrop-1.0-Setup.exe` |
-| Linux, any distribution since about 2019 (64-bit PC) | `FoxDrop-1.0-x86_64.AppImage` |
-| Arch Linux and relatives, with KDE Plasma extras | `foxdrop-1.0-1-any.pkg.tar.zst` |
+| Android 10 or newer | `FoxDrop-1.1.apk` |
+| Windows 10 / 11 (64-bit) | `FoxDrop-1.1-Setup.exe` |
+| Linux, any distribution since about 2019 (64-bit PC) | `FoxDrop-1.1-x86_64.AppImage` |
+| Arch Linux and relatives, with KDE Plasma extras | `foxdrop-1.1-1-any.pkg.tar.zst` |
 
 - [Install](#install): [Android](#android) · [Windows](#windows-10-and-11) · [Linux AppImage](#linux-appimage) · [Arch](#arch-linux-package) · [other Linux](#other-linux-without-the-appimage)
 - [Keys: do I have to create any?](#keys-do-i-have-to-create-any)
@@ -29,7 +29,7 @@ Everything is on the [**release page**](https://github.com/fennexec/foxdrop/rele
 
 ### Android
 
-1. Download `FoxDrop-1.0.apk` on the phone and open it. Android asks to allow installing from your browser or file manager: allow it.
+1. Download `FoxDrop-1.1.apk` on the phone and open it. Android asks to allow installing from your browser or file manager: allow it.
    Play Protect may warn that it doesn't know the app; that is normal for apps from outside the Play Store.
 2. Open FoxDrop and allow **notifications** (that is where you accept files) and **Nearby devices**. Android 10 to 12 ask for
    **Location** instead, because that is how those versions protect Wi-Fi Direct; FoxDrop never reads your location.
@@ -42,7 +42,7 @@ No Google Play Services needed. After a restart of the phone, switch FoxDrop on 
 
 ### Windows 10 and 11
 
-1. Download `FoxDrop-1.0-Setup.exe` and run it. Windows shows **"Windows protected your PC"** because the installer has no paid
+1. Download `FoxDrop-1.1-Setup.exe` and run it. Windows shows **"Windows protected your PC"** because the installer has no paid
    certificate: click **More info → Run anyway**, then allow the installation.
 2. The installer adds the firewall rules by itself (devices on your own network only) and a **FoxDrop** entry in Explorer's
    **Send to** menu.
@@ -52,10 +52,10 @@ Uninstall: Settings → Apps → FoxDrop. Received files and paired devices stay
 
 ### Linux: AppImage
 
-1. Download `FoxDrop-1.0-x86_64.AppImage`, make it executable and open it:
+1. Download `FoxDrop-1.1-x86_64.AppImage`, make it executable and open it:
    ```sh
-   chmod +x FoxDrop-1.0-x86_64.AppImage
-   ./FoxDrop-1.0-x86_64.AppImage
+   chmod +x FoxDrop-1.1-x86_64.AppImage
+   ./FoxDrop-1.1-x86_64.AppImage
    ```
    (or: file properties → allow executing, then double-click). Nothing is installed. If it complains about FUSE, install
    `fuse3`, or start it with `--appimage-extract-and-run`.
@@ -63,12 +63,12 @@ Uninstall: Settings → Apps → FoxDrop. Received files and paired devices stay
 3. To receive files without opening it first: **Settings → Start FoxDrop when I log in**. On desktops without a tray (plain
    GNOME) FoxDrop receives while its window is open.
 
-The same file is also the command line version: `./FoxDrop-1.0-x86_64.AppImage pair`, `send`, `devices`, ...
+The same file is also the command line version: `./FoxDrop-1.1-x86_64.AppImage pair`, `send`, `devices`, ...
 
 ### Arch Linux: package
 
 ```sh
-sudo pacman -U foxdrop-1.0-1-any.pkg.tar.zst
+sudo pacman -U foxdrop-1.1-1-any.pkg.tar.zst
 sudo pacman -S --needed --asdeps qrencode libnotify zenity     # QR code, Accept pop-up, file dialog (KDE: kdialog)
 systemctl --user enable --now foxdrop                          # receive in the background
 ```
@@ -107,9 +107,12 @@ Only people who *build their own APK* need to create a key, to sign the app: see
 
 ## Pair two devices (once)
 
-Both devices need FoxDrop 1.0 and must be on the **same Wi-Fi or network** while pairing (one phone's hotspot works too; no
+Both devices need FoxDrop 1.0 or newer and must be on the **same Wi-Fi or network** while pairing (one phone's hotspot works too; no
 internet needed). One device shows a code, the other reads it, and then **you type each device's 6-digit code on the other
 one**. Those codes prove that nobody sits in between, so take them from the real screens, never from a message.
+
+In the apps the code first grows as a small tree and turns into the QR code by itself after about two seconds. Tap it to go back and
+forth. The tree is only for show; if you switched animations off in your system, you see the code right away.
 
 | | Show the code on | Read it on |
 |---|---|---|
@@ -220,5 +223,12 @@ to send them.
 
 ## Building, licence
 
-How to build and test everything: [DEVELOPMENT.md](DEVELOPMENT.md). FoxDrop is in the public domain ([Unlicense](LICENSE)); the
-downloads contain parts by others under their own licences ([list](licenses/THIRD_PARTY.md)).
+How to build and test everything: [DEVELOPMENT.md](DEVELOPMENT.md).
+
+**Licence, in plain words** ([full text](LICENSE)):
+- Everyone may use FoxDrop for free, at home and at work. Companies too.
+- You may share it and change it.
+- Nobody may take money for it, and nobody may claim it's theirs. A changed version needs its own name; only the original is FoxDrop.
+
+Version 1.0 was still released into the public domain; this licence applies from 1.1 on. The downloads also contain parts by others
+under their own licences ([list](licenses/THIRD_PARTY.md)).

@@ -26,7 +26,7 @@
 ```sh
 python3 linux/tests/test_e2e.py                       # the Linux program against itself: protocol, attacks, files
 python3 desktop/tests/test_interop.py                 # desktop/engine.py against linux/foxdrop (needs: pip install cryptography)
-ENGINE=dist/FoxDrop-1.0-x86_64.AppImage python3 desktop/tests/test_interop.py      # the finished AppImage
+ENGINE=dist/FoxDrop-1.1-x86_64.AppImage python3 desktop/tests/test_interop.py      # the finished AppImage
 ENGINE='wine .../foxdrop-cli.exe' ENGINE_WINDOWS=1 python3 desktop/tests/test_interop.py   # the Windows build under Wine
 ```
 The suites use fixed ports: don't run two at once in the same network namespace. They never touch real radios and keep their

@@ -1,6 +1,6 @@
 # Software from others inside the FoxDrop downloads
 
-FoxDrop itself is in the public domain (see LICENSE). The ready-made downloads also contain the parts below, unchanged and
+FoxDrop itself is under the FoxDrop License (see LICENSE). The ready-made downloads also contain the parts below, unchanged and
 under their own licences. The Arch package and `linux/foxdrop` contain none of them.
 
 | Part | In | Licence | Source |

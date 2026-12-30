@@ -12,12 +12,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PersistableBundle
-import android.graphics.Color
 import android.view.Gravity
 import android.view.WindowManager
-import android.widget.ImageView
-import com.google.zxing.BarcodeFormat
-import com.journeyapps.barcodescanner.BarcodeEncoder
 import android.content.res.ColorStateList
 import android.view.View
 import android.view.ViewGroup
@@ -282,20 +278,12 @@ class MainActivity : Activity() {
             Toast.makeText(this, "Can't show a pairing code: ${e.message}", Toast.LENGTH_LONG).show()
             return
         }
-        // small enough to be seen whole when the phone is turned sideways, too
-        val dm = resources.displayMetrics
-        val size = minOf(260 * dm.density, minOf(dm.widthPixels, dm.heightPixels) - 200 * dm.density)
-            .coerceAtLeast(160 * dm.density).toInt()
-        val qr = ImageView(this).apply {
-            setImageBitmap(BarcodeEncoder().encodeBitmap(host.link, BarcodeFormat.QR_CODE, size, size))
-            setBackgroundColor(Color.WHITE)
-            setPadding(pad, pad, pad, pad)
-        }
+        val qr = TreeQrView(this, host.link)
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(pad, pad, pad, 0)
-            addView(qr, LinearLayout.LayoutParams(size + 2 * pad, size + 2 * pad))
+            addView(qr, look.lp(w = ViewGroup.LayoutParams.WRAP_CONTENT))
             addView(label("On the other phone: FoxDrop → Scan a code. On a computer: Copy link, then " +
                 "Pair a device → Enter a code (or: foxdrop pair --uri '<link>'). Valid for 2 minutes; this phone is ${Store.deviceName(this@MainActivity)}.", 13f))
         }

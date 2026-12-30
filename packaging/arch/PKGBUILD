@@ -1,12 +1,12 @@
 # FoxDrop for Arch Linux (and derivatives), with KDE Plasma integration.
 # Built by scripts/build-release.sh, which puts the source tarball next to this file.
 pkgname=foxdrop
-pkgver=1.0
+pkgver=1.1
 pkgrel=1
 pkgdesc="Offline, end-to-end encrypted AirDrop-style file transfer between Linux and Android"
 arch=('any')
 url="https://github.com/fennexec/foxdrop"
-license=('Unlicense')
+license=('LicenseRef-FoxDrop')
 depends=('python' 'openssl' 'iw' 'systemd')
 optdepends=(
   'networkmanager: Wi-Fi Direct (foxdrop-setup-wifi-direct switches it to the wpa_supplicant backend)'

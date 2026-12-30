@@ -1,24 +1,77 @@
-This is free and unencumbered software released into the public domain.
+FoxDrop License
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+In plain words (the text below is what counts):
+  - Everyone may use FoxDrop for free, privately and at work. Companies too.
+  - You may share it and change it.
+  - Nobody may take money for it: not for FoxDrop itself, not for a changed
+    version, not for a product or service that is mostly FoxDrop.
+  - Nobody may claim that it is theirs. The credit and this license stay with
+    every copy, and only the original is called FoxDrop.
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+Software: FoxDrop
+Licensor: fennexec, https://github.com/fennexec/foxdrop
+License:  the MIT License below, with the two conditions that follow it.
+          Where they differ from the MIT License, the conditions win.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+------------------------------------------------------------------------------
+MIT License
 
-For more information, please refer to <https://unlicense.org>
+Copyright (c) 2026 fennexec
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Condition 1: no selling
+"Commons Clause" License Condition v1.0
+
+The Software is provided to you by the Licensor under the License, as defined
+below, subject to the following condition.
+
+Without limiting other conditions in the License, the grant of rights under
+the License will not include, and the License does not grant to you, the right
+to Sell the Software.
+
+For purposes of the foregoing, "Sell" means practicing any or all of the
+rights granted to you under the License to provide to third parties, for a fee
+or other consideration (including without limitation fees for hosting or
+consulting/ support services related to the Software), a product or service
+whose value derives, entirely or substantially, from the functionality of the
+Software. Any license notice or attribution required by the License must also
+include this Commons Clause License Condition notice.
+
+Software: FoxDrop
+License:  MIT License
+Licensor: fennexec
+
+------------------------------------------------------------------------------
+Condition 2: name and origin
+
+You may not claim, or let others believe, that you made FoxDrop or that it
+belongs to you.
+
+The name "FoxDrop" and its paw logo are only for the original from the
+Licensor. You may pass on unchanged copies under that name. If you share a
+changed version, give it a different name and logo, and say clearly that it is
+a changed version of FoxDrop, with a link to
+https://github.com/fennexec/foxdrop. Changes that are only needed to build or
+package FoxDrop for a system don't count as a changed version.
+
+------------------------------------------------------------------------------
+The ready-made downloads also contain parts made by others. Those stay under
+their own licenses: see licenses/THIRD_PARTY.md.

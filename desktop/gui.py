@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (QAbstractButton, QApplication, QCheckBox, QDialog
                                QToolButton, QVBoxLayout, QWidget)
 
 import engine
+from treeqr import TreeQr
 
 ORANGE = "#E8743B"
 APP_ID = "dev.foxdrop.FoxDrop"
@@ -148,18 +149,8 @@ class Switch(QAbstractButton):
         p.drawEllipse(QRectF(26 if self.isChecked() else 4, 4, 20, 20))
 
 
-def qr_pixmap(text, side=264):
-    rows = [list(r) for r in segno.make(text, error="m", micro=False).matrix_iter(border=3)]
-    scale = max(2, side // len(rows))
-    pm = QPixmap(len(rows) * scale, len(rows) * scale)
-    pm.fill(QColor("white"))
-    p = QPainter(pm)
-    for y, row in enumerate(rows):
-        for x, dark in enumerate(row):
-            if dark:
-                p.fillRect(x * scale, y * scale, scale, scale, QColor("black"))
-    p.end()
-    return pm
+def qr_rows(text):
+    return [[bool(c) for c in row] for row in segno.make(text, error="m", micro=False).matrix]
 
 
 # ----------------------------------------------------------------- the engine as a child process
@@ -338,7 +329,7 @@ class Pair(QDialog):
         super().__init__(win)
         self.win, self.eng, self.link = win, None, ""
         self.setWindowTitle("Pair a device")
-        self.setMinimumSize(460, 560)
+        self.setMinimumSize(460, 596)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(20, 14, 20, 18)
         self.stack = QStackedWidget()
@@ -351,8 +342,12 @@ class Pair(QDialog):
         s.setSpacing(10)
         s.addWidget(label("On your phone, open FoxDrop and tap Scan a code. Both devices must be on the same Wi-Fi."))
         self.qr = label("", align=Qt.AlignmentFlag.AlignCenter)
-        self.qr.setMinimumHeight(270)
-        s.addWidget(self.qr)
+        self.tree = TreeQr()
+        self.code = QStackedWidget()                                   # a message, or the code
+        self.code.addWidget(self.qr)
+        self.code.addWidget(self.tree)
+        self.code.setFixedSize(self.tree.size())
+        s.addWidget(self.code, alignment=Qt.AlignmentFlag.AlignHCenter)
         self.short = label("", "soft", align=Qt.AlignmentFlag.AlignCenter)
         self.short.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         s.addWidget(self.short)
@@ -449,10 +444,14 @@ class Pair(QDialog):
             self._stop()
             self.field.setFocus()
 
+    def _message(self, text):
+        self.tree.clear()
+        self.qr.setText(text)
+        self.code.setCurrentWidget(self.qr)
+
     def host(self):
         self.hosting, self.link = True, ""
-        self.qr.setPixmap(QPixmap())
-        self.qr.setText("Preparing a code…")
+        self._message("Preparing a code…")
         self.short.setText("")
         self.hint.setText("")
         self.copy.setEnabled(False)
@@ -486,7 +485,8 @@ class Pair(QDialog):
         kind = ev["ev"]
         if kind == "uri":
             self.link = ev["uri"]
-            self.qr.setPixmap(qr_pixmap(self.link))
+            self.tree.show_code(qr_rows(self.link), self.link)
+            self.code.setCurrentWidget(self.tree)
             self.copy.setEnabled(True)
             self.hint.setText("Valid for 2 minutes, for one device."
                               + ("" if WINDOWS else " A firewall must allow TCP port 47814 while pairing."))
@@ -522,8 +522,7 @@ class Pair(QDialog):
             self.join_btn.setEnabled(True)
             self.join_err.setText(why)
         elif self.stack.currentIndex() == 0:
-            self.qr.setPixmap(QPixmap())
-            self.qr.setText("This code has expired." if "window closed" in why else why)
+            self._message("This code has expired." if "window closed" in why else why)
             self.short.setText("")
             self.hint.setText("Tap New code to try again.")
             self.copy.setEnabled(False)
